@@ -3,7 +3,6 @@
   "short_name": "Sint Pepijn",
   "start_url": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#c8102e",
   "theme_color": "#c8102e",
   "icons": [

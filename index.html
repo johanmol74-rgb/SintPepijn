@@ -1,27 +1,68 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sint Pepijn</title>
-<meta name="theme-color" content="#c8102e">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; color: #fff8e6; font-family: Georgia, "Times New Roman", serif; background: radial-gradient(circle at 50% 20%, #e0233f, #c8102e 55%, #8f0b20); }
-  main { max-width: 520px; }
-  img { width: min(60vw, 240px); height: auto; border-radius: 28%; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-  h1 { margin: 20px 0 8px; font-size: clamp(2rem, 8vw, 3rem); color: #f6c343; text-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
-  p { margin: 0; font-size: 1.15rem; line-height: 1.5; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a91532">
+  <meta name="description" content="Verdwaal in het feestelijke schilderijendoolhof van Sint Pepijn.">
+  <title>Het doolhof van Sint Pepijn</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <img src="icon-512.png" alt="Mijter van Sinterklaas">
-  <h1>Sint Pepijn</h1>
-  <p>Een Sinterklaas-verrassing is onderweg…</p>
-</main>
+  <main id="menu" class="screen">
+    <div class="menu-card">
+      <div class="brand"><img src="icon-192.png" alt=""><span>Een surprise van de Sint</span></div>
+      <p class="eyebrow">Speciaal voor Pepijn</p>
+      <h1>Het schilderijen<span>doolhof</span></h1>
+      <p class="intro">Dwaal door de gangen, ontdek de schilderijen en vind de gouden deur. Wat zou er achter zitten?</p>
+      <button id="start" class="primary" type="button">Betreed het doolhof <span aria-hidden="true">→</span></button>
+      <div class="instructions">
+        <p><strong>Computer</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> lopen · muis of pijltjes om rond te kijken</p>
+        <p><strong>Telefoon / tablet</strong> links bewegen · rechts rondkijken. Draai je scherm voor meer overzicht.</p>
+      </div>
+    </div>
+    <div class="menu-decoration" aria-hidden="true"><div class="decoration-frame"><span>✦</span><b>Voor<br>Pepijn</b><span>✦</span></div></div>
+  </main>
+
+  <section id="game" class="game" aria-label="Het doolhof" hidden>
+    <canvas id="view" aria-label="Zicht op het doolhof"></canvas>
+    <div id="danger" class="danger"></div>
+    <div class="hud">
+      <button id="back" class="hud-button" type="button">← Menu</button>
+      <div class="hud-title"><span>✦ SINT PEPIJN ✦</span><strong>Vind de gouden deur</strong></div>
+      <div id="piet-chip" class="chip"><i class="dot"></i><span id="piet-text">Piet slaapt nog</span></div>
+      <div class="map-wrap"><canvas id="map" width="160" height="160" aria-label="Plattegrond van het doolhof"></canvas></div>
+      <div id="mouse-hint" class="mouse-hint">Klik in het spel om rond te kijken</div>
+    </div>
+    <div id="touch-left" class="touch left" aria-hidden="true"></div>
+    <div id="touch-right" class="touch right" aria-hidden="true"></div>
+  </section>
+
+  <section id="caught" class="overlay" hidden>
+    <div class="win-card caught-card">
+      <div class="win-star">✦</div>
+      <p class="eyebrow">Gepakt!</p>
+      <h2>Piet heeft je te pakken</h2>
+      <p>Met de roe in de aanslag was hij je te snel af. Probeer het nog eens en blijf in beweging!</p>
+      <button id="retry" class="primary" type="button">Opnieuw proberen →</button>
+      <button id="caught-menu" class="text-button" type="button">Terug naar het menu</button>
+    </div>
+  </section>
+
+  <section id="win" class="overlay" hidden>
+    <div class="win-card">
+      <div class="win-star">✦</div>
+      <p class="eyebrow">Goed gedaan!</p>
+      <h2>Je hebt de uitgang gevonden!</h2>
+      <div id="poem" class="poem"></div>
+      <button id="again" class="primary" type="button">Nog een keer spelen →</button>
+      <button id="win-menu" class="text-button" type="button">Terug naar het menu</button>
+    </div>
+  </section>
+  <script src="photos.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
