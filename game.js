@@ -214,6 +214,23 @@ $('#again').addEventListener('click', start);
 $('#back').addEventListener('click', showMenu);
 $('#win-menu').addEventListener('click', showMenu);
 
+const fullButton = $('#btn-full');
+const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+fullButton.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+fullButton.addEventListener('click', () => {
+  const root = document.documentElement;
+  const request = fullscreenElement()
+    ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+    : (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  if (request && request.catch) request.catch(() => {});
+});
+for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, () => {
+  const on = !!fullscreenElement(), label = on ? 'Volledig scherm verlaten' : 'Volledig scherm';
+  fullButton.setAttribute('aria-pressed', on);
+  fullButton.setAttribute('aria-label', label);
+  fullButton.title = label;
+});
+
 function resize() {
   const scale = Math.min(1, 800 / innerWidth);
   view.width = Math.max(1, Math.round(innerWidth * scale));

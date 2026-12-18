@@ -1,6 +1,6 @@
 # Het doolhof van Sint Pepijn
 
-Open de website via een lokale webserver of publiceer de bestanden als statische website. Loop met WASD en kijk rond met de muis of pijltjestoetsen. Op een aanraakscherm beweeg je links en kijk je rechts rond. Vind de gouden deur om te winnen.
+Open de website via een lokale webserver of publiceer de bestanden als statische website. Loop met WASD en kijk rond met de muis of pijltjestoetsen. Op een aanraakscherm beweeg je links en kijk je rechts rond. Vind de gouden deur om te winnen. Met de knop ⛶ onder de plattegrond zet je volledig scherm aan of uit (niet op een iPhone; Safari ondersteunt dat daar niet).
 
 ## Piet
 

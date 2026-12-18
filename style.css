@@ -35,7 +35,10 @@ kbd { display: inline-block; font: inherit; font-weight: 700; padding: 0 4px; ma
 .hud-title span, .hud-title strong { display: block; }
 .hud-title span { color: var(--gold); font-size: .65rem; letter-spacing: .15em; font-weight: 800; }
 .hud-title strong { font: bold 1rem Georgia, serif; margin-top: 4px; }
-.map-wrap { position: absolute; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); padding: 5px; background: #35161cde; border: 1px solid #e8c47388; border-radius: 12px; }
+.hud-right { position: absolute; right: max(16px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.map-wrap { padding: 5px; background: #35161cde; border: 1px solid #e8c47388; border-radius: 12px; }
+.icon-button { width: 44px; height: 44px; padding: 0; font-size: 1.3rem; line-height: 1; }
+.icon-button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
 #map { width: 110px; height: 110px; display: block; }
 .mouse-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); background: #35161cdb; border-radius: 999px; padding: 8px 14px; font-size: .75rem; white-space: nowrap; }
 .danger { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(ellipse at center, transparent 42%, rgba(255, 40, 40, .62) 100%); }
